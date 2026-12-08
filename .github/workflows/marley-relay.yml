@@ -1,0 +1,41 @@
+name: Marley relay
+
+# Tells music-assistant/pr-triage that someone may have written on a support issue, so Bot-MArley answers now.
+# It sends an event type and nothing else: pr-triage reads the issue itself.
+
+on:  # yamllint disable-line rule:truthy
+  issues:
+    types:
+      - opened
+      - edited
+      - reopened
+  issue_comment:
+    types:
+      - created
+
+permissions: {}
+
+jobs:
+  wake:
+    name: Wake
+    # Issues only, and people only (344840164 is Bot-MArley).
+    if: >-
+      github.repository_owner == 'music-assistant' && !github.event.issue.pull_request &&
+      github.event.sender.type == 'User' && github.event.sender.id != 344840164
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Create a token for pr-triage
+        id: token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ secrets.MUSIC_ASSISTANT_BOT_CLIENT_ID }}
+          private-key: ${{ secrets.MUSIC_ASSISTANT_BOT_PRIVATE_KEY }}
+          owner: music-assistant
+          repositories: pr-triage
+          permission-contents: write
+
+      - name: Wake the support router
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+        run: gh api -X POST repos/music-assistant/pr-triage/dispatches -f event_type=support-wake
