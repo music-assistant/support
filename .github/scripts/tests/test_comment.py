@@ -57,6 +57,7 @@ def test_build_body_no_attachment_no_screenshot():
     assert "Settings → System → Diagnostics → Download diagnostics" in body
     assert "Update it first, or attach your **server log file** instead" in body
     assert "so it is safe to attach. Names of songs and artists can still appear" in body
+    assert "On a version before 2.11.3 the names of your players can still be in it" in body
     assert "This log is not cleaned up, so check it for private details first." in body
     assert "/diagnostics?include_log_tail=true" not in body
     assert "2.10 or newer" not in body
