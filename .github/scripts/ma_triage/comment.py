@@ -34,11 +34,12 @@ _SEVERITY_ICON = {
 
 _DIAGNOSTICS_HOWTO = (
     f"Grab it from **{config.DIAGNOSTICS_SETTINGS_PATH}** and attach the "
-    "`music-assistant-diagnostics-*.json` file. If you don't see the button, your "
-    "Music Assistant server is likely outdated. Update it first, or attach your "
-    "**server log file** instead. Diagnostics are privacy-sanitized (paths, tokens, "
-    "emails and non-local IPs are removed) and let us understand your setup at a "
-    "glance."
+    "`music-assistant-diagnostics-*.json` file. The report leaves out your passwords, "
+    "accounts, IP addresses and the names of your players, so it is safe to attach. "
+    "Names of songs and artists can still appear in it.\n\n"
+    "If you don't see the button, your Music Assistant server is likely outdated. "
+    "Update it first, or attach your **server log file** instead. This log is not "
+    "cleaned up, so check it for private details first."
 )
 
 
